@@ -87,10 +87,10 @@ Albion Market Tracker
 4. Открой в браузере: http://localhost:8000/
 
 ## Развёрнутое приложение
-Адрес: https://albion-tracker.onrender.com
+Адрес: https://albion-market-tracker.onrender.com/
 Тестовая учётная запись:
-Логин: admin
-Пароль: test1234
+Логин: test1
+Пароль: 123456
 Статус: Премиум активен
 Что реализовано
 ПР 1: Страницы, оформление, навигация (HTML, CSS)
@@ -102,25 +102,3 @@ Albion Market Tracker
 - Все SQL-запросы параметризованные (защита от инъекций)
 - Проверка прав выполняется на сервере через Depends(get_current_user)
 - Токены генерируются secrets.token_urlsafe(32)
-
-## Стркуктура проекта
-Albion Market Tracker/
-├── Dockerfile
-├── .dockerignore
-├── .gitignore
-├── README.md
-├── requirements.txt
-├── init_db.py
-├── server.py
-├── templates/
-│   ├── index.html
-│   ├── search.html
-│   ├── flips.html
-│   ├── movers.html
-│   ├── watchlist.html
-│   ├── settings.html
-│   └── login.html
-└── static/
-    ├── css/style.css
-    ├── js/main.js
-    └── img/logo.svg
