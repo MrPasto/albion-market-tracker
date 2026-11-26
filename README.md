@@ -73,18 +73,26 @@ Albion Market Tracker
    ```bash
    pip install -r requirements.txt
 3. Создай базу данных:
-	   python init_db.py
-4. Запусти сервер:
-	   uvicorn server:app --reload --port 8001
-5. Открой в браузере: http://localhost:8001/
+   ```bash
+	python init_db.py
+5. Запусти сервер:
+   ```bash
+	uvicorn server:app --reload --port 8001
+7. Открой в браузере:
+	```bash
+   http://localhost:8001/
 
 ## Запуск через Docker
 1. Установи Docker Desktop
 2. Собери образ:
-	   docker build -t albion-tracker .
-3. Запусти контейнер:
+   ```bash
+	docker build -t albion-tracker .
+4. Запусти контейнер:
+   ```bash
 	docker run -p 8000:8000 -v albion_data:/app/data albion-tracker
-4. Открой в браузере: http://localhost:8000/
+6. Открой в браузере:
+	```bash
+   http://localhost:8000/
 
 ## Развёрнутое приложение
 - Адрес: https://albion-market-tracker.onrender.com/
