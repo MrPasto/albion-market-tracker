@@ -1,0 +1,78 @@
+/* Общие настройки */
+body {
+    background-color: #f8f9fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Шапка сайта */
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 1px;
+    gap: 8px;
+}
+
+/* Настройки логотипа в шапке */
+.logo-img {
+    height: 40px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Таблицы */
+.table th {
+    background-color: #343a40;
+    color: white;
+}
+
+/* Карточки предметов */
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Изображения предметов */
+.card-img-top {
+    max-height: 200px;
+    object-fit: contain;
+    background-color: #fff;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+
+    .card-img-top {
+        max-height: 150px;
+    }
+}
+
+/* Специальные классы */
+
+.chart-placeholder {
+    height: 200px;
+}
+
+.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.sortable:hover {
+    background-color: #515156;
+}
+
+.sortable .bi-arrow-down-up {
+    font-size: 0.8em;
+    opacity: 0.5;
+}
+
+.sortable.active .bi-arrow-down-up {
+    opacity: 1;
+}

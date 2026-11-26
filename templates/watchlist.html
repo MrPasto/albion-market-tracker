@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Избранное - Albion Market Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../static/img/logo.svg" alt="Логотип Albion Market Tracker: щит и меч" class="logo-img me-2">
+                <span class="d-none d-sm-inline">Albion Tracker</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="navMenu">
+                    <!-- Меню заполняется через JavaScript -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container my-4 flex-grow-1">
+    <h1 class="mb-4"><i class="bi bi-star-fill"></i> Избранное</h1>
+
+    <!-- Сообщение для неавторизованных -->
+    <div id="authRequired" class="alert alert-warning d-none" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i> Для просмотра избранного необходимо <a href="login.html" class="alert-link">войти в систему</a>.
+    </div>
+
+    <!-- Индикатор загрузки -->
+    <div id="watchlistLoader" class="text-center my-5 d-none">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Загрузка...</span>
+        </div>
+        <p class="mt-2 text-muted">Загружаем ваш список...</p>
+    </div>
+
+    <!-- Список избранного -->
+    <div id="watchlistContent" class="d-none">
+        <div class="row g-4" id="watchlistGrid">
+            <!-- Карточки предметов вставляются через JavaScript -->
+        </div>
+        <div id="emptyWatchlist" class="alert alert-info d-none" role="alert">
+            <i class="bi bi-info-circle"></i> Ваш список избранного пуст. Добавьте предметы через поиск.
+        </div>
+    </div>
+
+    <!-- Ошибка -->
+    <div id="watchlistError" class="alert alert-danger d-none" role="alert"></div>
+</main>
+
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+    <div class="container">
+        <p class="mb-0 small">© 2026 Albion Market Tracker. Данные: Albion Online Data Project. Не аффилировано с Sandbox Interactive.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../static/js/main.js" defer></script>
+</body>
+</html>

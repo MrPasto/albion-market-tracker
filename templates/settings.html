@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albion Market Tracker</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<!-- ШАПКА САЙТА -->
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../static/img/logo.svg" alt="Логотип Albion Market Tracker: щит и меч" class="logo-img me-2">
+                <span class="d-none d-sm-inline">Albion Tracker</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="navMenu">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.html">Поиск предмета</a></li>
+                    <li class="nav-item"><a class="nav-link" href="movers.html">Движение рынка</a></li>
+                    <li class="nav-item"><a class="nav-link" href="flips.html">Арбитраж</a></li>
+                    <li class="nav-item"><a class="nav-link" href="settings.html">Настройки</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container my-4 flex-grow-1">
+    <h1 class="mb-4"><i class="bi bi-gear-fill"></i> Настройки и О проекте</h1>
+
+<div class="row">
+    <!-- Личный кабинет -->
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-secondary text-white">
+                <i class="bi bi-person-circle"></i> Личный кабинет
+            </div>
+            <div class="card-body">
+                <!-- Сообщение для неавторизованных -->
+                <div id="profileNotLoggedIn" class="alert alert-warning d-none" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Вы не авторизованы.
+                    <a href="login.html" class="alert-link">Войдите</a>, чтобы увидеть свой профиль.
+                </div>
+
+                <!-- Индикатор загрузки -->
+                <div id="profileLoader" class="text-center my-3 d-none">
+                    <div class="spinner-border text-secondary" role="status">
+                        <span class="visually-hidden">Загрузка...</span>
+                    </div>
+                    <p class="mt-2 text-muted">Загружаем ваш профиль...</p>
+                </div>
+
+                <!-- Данные профиля (скрыты по умолчанию) -->
+                <div id="profileContent" class="d-none">
+                    <dl class="row mb-3">
+                        <dt class="col-sm-4">Логин:</dt>
+                        <dd class="col-sm-8"><strong id="profileUsername">—</strong></dd>
+
+                        <dt class="col-sm-4">Возраст:</dt>
+                        <dd class="col-sm-8" id="profileAge">—</dd>
+
+                        <dt class="col-sm-4">Пол:</dt>
+                        <dd class="col-sm-8" id="profileGender">—</dd>
+
+                        <dt class="col-sm-4">Премиум:</dt>
+                        <dd class="col-sm-8" id="profilePremium">—</dd>
+                    </dl>
+
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        Статус премиума и налоги рассчитываются автоматически на основе данных из базы.
+                        Изменить его можно только через подписку в Albion Online.
+                    </div>
+                </div>
+
+                <!-- Ошибка -->
+                <div id="profileError" class="alert alert-danger d-none" role="alert"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- О проекте (остаётся как было) -->
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white">О проекте</div>
+            <div class="card-body">
+                <p>Этот трекер создан в учебных целях для семестрового проекта.</p>
+                <p class="mb-1"><strong>Стек технологий:</strong></p>
+                <ul>
+                    <li>Frontend: HTML5, CSS3, Bootstrap 5</li>
+                    <li>Backend: Python (FastAPI)</li>
+                    <li>База данных: SQLite</li>
+                    <li>Внешний API: Albion Online Data Project</li>
+                </ul>
+                <hr>
+                <p class="small text-muted">Albion Online является зарегистрированной торговой маркой Sandbox Interactive GmbH. Данный сайт не аффилирован с разработчиками игры.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+    <div class="container">
+        <p class="mb-0 small">© 2026 Albion Market Tracker. Данные: Albion Online Data Project. Не аффилировано с Sandbox Interactive.</p>
+    </div>
+</footer>
+
+<!-- Подключение JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../static/js/main.js" defer></script>
+</body>
+</html>

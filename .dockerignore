@@ -1,0 +1,31 @@
+# Виртуальное окружение (в контейнере будет своё)
+.venv/
+venv/
+
+# База данных (создадим её отдельно при запуске)
+*.db
+*.sqlite
+
+# Переменные окружения (секреты не должны быть в образе)
+.env
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Python кэш
+__pycache__/
+*.pyc
+*.pyo
+
+# Тестовые файлы
+test_internet.py
+test.html
+
+# OS файлы
+.DS_Store
+Thumbs.db

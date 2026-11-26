@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albion Market Tracker</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons (Красивые иконки) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<!-- ШАПКА САЙТА -->
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../static/img/logo.svg" alt="Логотип Albion Market Tracker: щит и меч" class="logo-img me-2">
+                <span class="d-none d-sm-inline">Albion Tracker</span> <!-- Текст рядом, скрывается на очень маленьких экранах -->
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="navMenu">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.html">Поиск предмета</a></li>
+                    <li class="nav-item"><a class="nav-link" href="movers.html">Движение рынка</a></li>
+                    <li class="nav-item"><a class="nav-link" href="flips.html">Арбитраж</a></li>
+                    <li class="nav-item"><a class="nav-link" href="settings.html">Настройки</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container my-4 flex-grow-1">
+    <h1 class="mb-4"><i class="bi bi-activity"></i> Движение рынка (Топ скачков)</h1>
+    <p class="text-muted">Предметы, цена которых изменилась за последние 3 дня.</p>
+
+    <!-- Индикатор загрузки -->
+    <div id="moversLoader" class="text-center my-5 d-none">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Загрузка...</span>
+        </div>
+        <p class="mt-2 text-muted">Загружаем данные о движении рынка...</p>
+    </div>
+
+    <!-- Таблица движения рынка (заполняется из БД) -->
+    <div id="moversContent" class="d-none">
+        <div class="card shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Предмет</th>
+                            <th>Категория</th>
+                            <th class="sortable" data-sort="old_price">Цена 3 дня назад <i class="bi bi-arrow-down-up"></i></th>
+                            <th class="sortable" data-sort="current_price">Текущая цена <i class="bi bi-arrow-down-up"></i></th>
+                            <th class="sortable" data-sort="change_percent">Изменение <i class="bi bi-arrow-down-up"></i></th>
+                            <th>Тренд</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="moversTableBody">
+                        <!-- Заполняется через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ошибка -->
+    <div id="moversError" class="alert alert-danger d-none" role="alert"></div>
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+    <div class="container">
+        <p class="mb-0 small">© 2026 Albion Market Tracker. Данные: Albion Online Data Project. Не аффилировано с Sandbox Interactive.</p>
+    </div>
+</footer>
+
+<!-- Подключение JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../static/js/main.js" defer></script>
+</body>
+</html>

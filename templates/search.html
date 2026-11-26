@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albion Market Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<!-- ШАПКА САЙТА -->
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../static/img/logo.svg" alt="Логотип Albion Market Tracker: щит и меч" class="logo-img me-2">
+                <span class="d-none d-sm-inline">Albion Tracker</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="navMenu"></ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container my-4 flex-grow-1">
+    <h1 class="mb-4">Поиск предмета</h1>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form id="searchForm" class="row g-3 align-items-end" novalidate>
+                <div class="col-md-4">
+                    <label class="form-label" for="itemName">Название предмета (на англ.)</label>
+                    <input type="text" class="form-control" id="itemName" placeholder="Например: CLOTH или MAIN_SWORD" required>
+                    <div class="invalid-feedback">Введите название предмета (минимум 2 символа).</div>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label" for="itemTier">Тир</label>
+                    <select class="form-select" id="itemTier">
+                        <option value="T4">T4</option>
+                        <option value="T5">T5</option>
+                        <option value="T6">T6</option>
+                        <option value="T7">T7</option>
+                        <option value="T8" selected>T8</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label" for="itemEnchant">Зачарование</label>
+                    <select class="form-select" id="itemEnchant">
+                        <option value="0">0 (Обычный)</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-warning btn-lg w-100" id="searchBtn">
+                        <i class="bi bi-search"></i> Найти
+                    </button>
+                </div>
+            </form>
+
+            <!-- Индикатор загрузки -->
+            <div id="searchLoader" class="text-center my-4 d-none">
+                <div class="spinner-border text-warning" role="status">
+                    <span class="visually-hidden">Загрузка...</span>
+                </div>
+                <p class="mt-2 text-muted">Ищем предмет в базе данных...</p>
+            </div>
+
+            <!-- Ошибка -->
+            <div id="searchError" class="alert alert-danger d-none mt-3" role="alert"></div>
+        </div>
+    </div>
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+    <div class="container">
+        <p class="mb-0 small">© 2026 Albion Market Tracker. Данные: Albion Online Data Project. Не аффилировано с Sandbox Interactive.</p>
+    </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО — ВНЕ card, в конце body. Это лечит баг с дёрганьем -->
+<div class="modal fade" id="itemDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title"><i class="bi bi-box-seam"></i> Предмет</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Карточка предмета -->
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <dl class="row mb-0">
+                            <dt class="col-sm-3">Категория:</dt>
+                            <dd class="col-sm-9" id="itemCategory">—</dd>
+                            <dt class="col-sm-3">Тир:</dt>
+                            <dd class="col-sm-9" id="itemTierShown">—</dd>
+                            <dt class="col-sm-3">Зачарование:</dt>
+                            <dd class="col-sm-9" id="itemEnchantShown">—</dd>
+                            <dt class="col-sm-3">Базовая цена:</dt>
+                            <dd class="col-sm-9 fw-bold text-warning" id="itemBasePrice">—</dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-4 d-flex align-items-center justify-content-md-end">
+                        <button id="addToWatchlistBtn" class="btn btn-outline-success w-100">
+                            <i class="bi bi-star"></i> В избранное
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Вкладки -->
+                <ul class="nav nav-tabs mb-3" id="priceTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="sell-tab" data-bs-toggle="tab" data-bs-target="#sell-pane" type="button">
+                            <i class="bi bi-cart-check"></i> Ордера на продажу (Sell Orders)
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="buy-tab" data-bs-toggle="tab" data-bs-target="#buy-pane" type="button">
+                            <i class="bi bi-cart-plus"></i> Ордера на покупку (Buy Orders)
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="priceTabsContent">
+                    <div class="tab-pane fade show active" id="sell-pane">
+                        <h6>Цены по городам (продажа):</h6>
+                        <table class="table table-sm table-striped">
+                            <thead><tr><th>Город</th><th>Цена</th><th>Кол-во</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="tab-pane fade" id="buy-pane">
+                        <h6>Цены по городам (покупка):</h6>
+                        <table class="table table-sm table-striped">
+                            <thead><tr><th>Город</th><th>Цена</th><th>Кол-во</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../static/js/main.js" defer></script>
+</body>
+</html>

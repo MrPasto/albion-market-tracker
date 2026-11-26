@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход / Регистрация - Albion Market Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../static/img/logo.svg" alt="Логотип Albion Market Tracker: щит и меч" class="logo-img me-2">
+                <span class="d-none d-sm-inline">Albion Tracker</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="navMenu">
+                    <!-- Меню заполняется через JavaScript в зависимости от авторизации -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container my-4 flex-grow-1">
+    <h1 class="mb-4 text-center"><i class="bi bi-person-circle"></i> Вход в систему</h1>
+
+    <div class="row justify-content-center">
+        <!-- Форма ВХОДА -->
+        <div class="col-md-5 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-box-arrow-in-right"></i> Вход</h5>
+                </div>
+                <div class="card-body">
+                    <form id="loginForm" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label" for="loginUsername">Логин</label>
+                            <input type="text" class="form-control" id="loginUsername" required>
+                            <div class="invalid-feedback">Введите логин.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="loginPassword">Пароль</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                            <div class="invalid-feedback">Введите пароль.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Войти</button>
+                    </form>
+                    <div id="loginError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Форма РЕГИСТРАЦИИ -->
+        <div class="col-md-5 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-person-plus"></i> Регистрация</h5>
+                </div>
+                <div class="card-body">
+                    <form id="registerForm" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label" for="regUsername">Логин</label>
+                            <input type="text" class="form-control" id="regUsername" required>
+                            <div class="invalid-feedback">Введите логин (минимум 3 символа).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="regPassword">Пароль</label>
+                            <input type="password" class="form-control" id="regPassword" required>
+                            <div class="invalid-feedback">Пароль должен быть не менее 6 символов.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="regAge">Возраст</label>
+                            <input type="number" class="form-control" id="regAge" min="14" max="120" required>
+                            <div class="invalid-feedback">Введите корректный возраст (14-120).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="regGender">Пол</label>
+                            <select class="form-select" id="regGender" required>
+                                <option value="">Выберите...</option>
+                                <option value="male">Мужской</option>
+                                <option value="female">Женский</option>
+                            </select>
+                            <div class="invalid-feedback">Выберите пол.</div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="regPremium">
+                            <label class="form-check-label" for="regPremium">
+                                У меня есть Премиум в Albion Online
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Зарегистрироваться</button>
+                    </form>
+                    <div id="registerError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+                    <div id="registerSuccess" class="alert alert-success mt-3 d-none" role="alert">
+                        Регистрация успешна! Теперь вы можете войти.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+    <div class="container">
+        <p class="mb-0 small">© 2026 Albion Market Tracker. Данные: Albion Online Data Project. Не аффилировано с Sandbox Interactive.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../static/js/main.js" defer></script>
+</body>
+</html>
